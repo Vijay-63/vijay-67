@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VJ Tours & Travels | Dharmapuri</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:#20332b;line-height:1.5}
+header,footer{background:#12382e;color:#fff;padding:18px 6%}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin:7px}
+.hero{padding:65px 7%;color:white;background:linear-gradient(90deg,#12382eee,#12382e55),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);max-width:650px;line-height:1.1}
+.btn,button{display:inline-block;background:#e8b957;color:#172b23;padding:13px 18px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;margin:6px;cursor:pointer}
+section{padding:40px 6%}h2{color:#12382e}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{border:1px solid #ddd;border-radius:12px;overflow:hidden}.card img{width:100%;height:150px;object-fit:cover}.card div{padding:14px}
+.panel{background:#f5f4ed;padding:22px;border-radius:14px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+input,select,textarea{padding:13px;border:1px solid #bbc9c1;border-radius:8px;font:inherit;width:100%}.submit{background:#126b50;color:white}
+</style>
+</head>
+<body>
+<header><strong>VJ TOURS & TRAVELS</strong><nav><a href="#packages">Packages</a><a href="#booking">Booking</a><a href="#contact">Contact</a></nav></header>
+<div class="hero"><h1>Your journey, our care.</h1><p>Tour packages, tour guides, family trips and group trips from Dharmapuri, Tamil Nadu.</p><a class="btn" href="#booking">Book / Enquire</a><a class="btn" href="https://wa.me/916385465946">WhatsApp</a></div>
+<section id="packages"><h2>Explore our trips</h2><div class="cards">
+<article class="card"><img alt="Hill station landscape" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80"><div><h3>Hill Station Trips</h3><p>Ooty, Kodaikanal and Yercaud.</p></div></article>
+<article class="card"><img alt="Kerala backwaters" src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80"><div><h3>Kerala Tours</h3><p>Nature and backwater experiences.</p></div></article>
+<article class="card"><img alt="Friends travelling together" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80"><div><h3>Family & Group Trips</h3><p>Trips planned around your group.</p></div></article>
+<article class="card"><img alt="Tourist exploring a destination" src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=700&q=80"><div><h3>Tour Guide</h3><p>Ask us about guide availability.</p></div></article>
+</div></section>
+<section id="booking"><div class="panel"><h2>Booking enquiry</h2><p>Fill in your details. Your enquiry will open in WhatsApp for you to review and send.</p>
+<form id="bookingForm">
+<input name="name" placeholder="Your name" required>
+<input name="phone" placeholder="Phone number" required>
+<select name="type" required><option value="">Choose trip type</option><option>Tour Package</option><option>Tour Guide</option><option>Family Trip</option><option>Group Trip</option></select>
+<input name="destination" placeholder="Destination" required>
+<input name="date" type="date" aria-label="Travel date">
+<input name="people" type="number" min="1" placeholder="Number of travellers">
+<textarea name="notes" placeholder="Pickup location / other details"></textarea>
+<button class="submit" type="submit">Continue to WhatsApp</button>
+</form></div></section>
+<section id="contact"><h2>Contact VJ Tours & Travels</h2><p>Dharmapuri, Tamil Nadu</p><p>Phone / WhatsApp: +91 63854 65946</p><a class="btn" href="https://wa.me/916385465946">Chat on WhatsApp</a></section>
+<footer>© VJ Tours & Travels · Dharmapuri, Tamil Nadu</footer>
+<script>
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+e.preventDefault();const d=new FormData(this);
+const msg=['VJ Tours & Travels booking enquiry','Name: '+d.get('name'),'Phone: '+d.get('phone'),'Trip: '+d.get('type'),'Destination: '+d.get('destination'),'Date: '+(d.get('date')||'Not specified'),'Travellers: '+(d.get('people')||'Not specified'),'Details: '+(d.get('notes')||'None')].join('\n');
+window.location.href='https://wa.me/916385465946?text='+encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
